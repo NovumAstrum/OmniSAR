@@ -1,0 +1,461 @@
+{
+ "about": "Figures of the committed run (outputs/doc_numbers.json without the database and desk-review sections). Compared by reproduce/figures.py.",
+ "figures": [
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Hansen check window (years)",
+   "value": "2023-2025",
+   "source": "outputs/validation_hansen.json: window"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Hansen version",
+   "value": "GFC-2025-v1.13",
+   "source": "outputs/validation_hansen.json: hansen_version"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Park area (OSM outline), ha",
+   "value": "8601.7",
+   "source": "outputs/validation_hansen.json: aoi.area_ha"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Judgeable forest pixels",
+   "value": "197,361",
+   "source": "outputs/validation_hansen.json: pixels.judgeable"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Pixel precision",
+   "value": "0.2727",
+   "source": "outputs/validation_hansen.json: pixels.precision"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Pixel recall",
+   "value": "0.0289",
+   "source": "outputs/validation_hansen.json: pixels.recall"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "False-alarm rate on stable forest",
+   "value": "0.0001",
+   "source": "outputs/validation_hansen.json: pixels.false_alarm_rate_on_stable_forest"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Our patches",
+   "value": "4",
+   "source": "outputs/validation_hansen.json: patches.ours"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Our patches touching Hansen loss",
+   "value": "1",
+   "source": "outputs/validation_hansen.json: patches.ours_touching_hansen_loss"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Hansen loss patches",
+   "value": "14",
+   "source": "outputs/validation_hansen.json: patches.hansen"
+  },
+  {
+   "section": "Forest: radar detector vs Hansen",
+   "figure": "Hansen patches we detected",
+   "value": "1",
+   "source": "outputs/validation_hansen.json: patches.hansen_detected_by_us"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2023 loss, S2 NDVI",
+   "value": "29/29 px (1.0), patches 2/2",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2023, sensor=S2 NDVI"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2023 loss, S2 NBR",
+   "value": "29/29 px (1.0), patches 2/2",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2023, sensor=S2 NBR"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2024 loss, S2 NDVI",
+   "value": "37/50 px (0.74), patches 3/3",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2024, sensor=S2 NDVI"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2024 loss, S2 NBR",
+   "value": "46/50 px (0.92), patches 3/3",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2024, sensor=S2 NBR"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2024 loss, radar VH",
+   "value": "9/52 px (0.173), patches 2/3",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2024, sensor=radar VH"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2025 loss, S2 NDVI",
+   "value": "104/159 px (0.654), patches 9/10",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2025, sensor=S2 NDVI"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2025 loss, S2 NBR",
+   "value": "114/159 px (0.717), patches 8/10",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2025, sensor=S2 NBR"
+  },
+  {
+   "section": "Forest: sensors compared (share of Hansen loss pixels flagged at 1% false alarms)",
+   "figure": "Hansen 2025 loss, radar VH",
+   "value": "26/230 px (0.113), patches 2/10",
+   "source": "outputs/s2_vs_radar.csv: row hansen_year=2025, sensor=radar VH"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Sentinel-2 dNBR 2021-2022->2022-2023",
+   "value": "11 of 24 (0.46); chance 0.11",
+   "source": "outputs/firms_match.csv: row alerts=Sentinel-2 dNBR 2021-2022->2022-2023"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Sentinel-2 dNBR 2022-2023->2023-2024",
+   "value": "3 of 8 (0.38); chance 0.04",
+   "source": "outputs/firms_match.csv: row alerts=Sentinel-2 dNBR 2022-2023->2023-2024"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Sentinel-2 dNBR 2023-2024->2024-2025",
+   "value": "44 of 53 (0.83); chance 0.33",
+   "source": "outputs/firms_match.csv: row alerts=Sentinel-2 dNBR 2023-2024->2024-2025"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Sentinel-2 dNBR 2024-2025->2025-2026",
+   "value": "5 of 19 (0.26); chance 0.12",
+   "source": "outputs/firms_match.csv: row alerts=Sentinel-2 dNBR 2024-2025->2025-2026"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Sentinel-2 dNBR 2025-2026->2026-2027",
+   "value": "5 of 8 (0.62); chance 0.08",
+   "source": "outputs/firms_match.csv: row alerts=Sentinel-2 dNBR 2025-2026->2026-2027"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Radar events (official run)",
+   "value": "1 of 5 (0.2); chance 0.06",
+   "source": "outputs/firms_match.csv: row alerts=Radar events (official run)"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Hansen 2023 loss patches",
+   "value": "1 of 2 (0.5); chance 0.05",
+   "source": "outputs/firms_match.csv: row alerts=Hansen 2023 loss patches"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Hansen 2024 loss patches",
+   "value": "3 of 3 (1.0); chance 0.38",
+   "source": "outputs/firms_match.csv: row alerts=Hansen 2024 loss patches"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Hansen 2025 loss patches",
+   "value": "1 of 10 (0.1); chance 0.1",
+   "source": "outputs/firms_match.csv: row alerts=Hansen 2025 loss patches"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Hansen loss inside the park 2001-2025, ha",
+   "value": "30.58",
+   "source": "outputs/hansen_park_loss_by_year.csv: sum of column ha"
+  },
+  {
+   "section": "Forest: fires (FIRMS hotspot within 400 m vs chance)",
+   "figure": "Hansen loss inside the park in 2025, ha",
+   "value": "8.93",
+   "source": "outputs/hansen_park_loss_by_year.csv: row year=2025"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "Alerts",
+   "value": "114",
+   "source": "outputs/forest_alerts_summary.json: total_alerts"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "Area, ha",
+   "value": "176.44",
+   "source": "outputs/forest_alerts_summary.json: total_area_ha"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "High tier",
+   "value": "80",
+   "source": "outputs/forest_alerts_summary.json: by_tier.high"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "Medium tier",
+   "value": "34",
+   "source": "outputs/forest_alerts_summary.json: by_tier.medium"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "Cause: fire",
+   "value": "73",
+   "source": "outputs/forest_alerts_summary.json: by_cause.fire"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "Cause: no fire detected",
+   "value": "41",
+   "source": "outputs/forest_alerts_summary.json: by_cause.no fire detected"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "radar 2024-05-05: alerts / high / fire / ha",
+   "value": "1 / 1 / 1 / 0.4",
+   "source": "outputs/forest_alerts_summary.json: by_period.radar 2024-05-05"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "radar 2026-06-12: alerts / high / fire / ha",
+   "value": "1 / 0 / 0 / 0.2",
+   "source": "outputs/forest_alerts_summary.json: by_period.radar 2026-06-12"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "winter 2021-2022 -> 2022-2023: alerts / high / fire / ha",
+   "value": "24 / 11 / 11 / 64.08",
+   "source": "outputs/forest_alerts_summary.json: by_period.winter 2021-2022 -> 2022-2023"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "winter 2022-2023 -> 2023-2024: alerts / high / fire / ha",
+   "value": "8 / 4 / 3 / 8.28",
+   "source": "outputs/forest_alerts_summary.json: by_period.winter 2022-2023 -> 2023-2024"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "winter 2023-2024 -> 2024-2025: alerts / high / fire / ha",
+   "value": "53 / 50 / 48 / 82.0",
+   "source": "outputs/forest_alerts_summary.json: by_period.winter 2023-2024 -> 2024-2025"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "winter 2024-2025 -> 2025-2026: alerts / high / fire / ha",
+   "value": "19 / 9 / 5 / 13.52",
+   "source": "outputs/forest_alerts_summary.json: by_period.winter 2024-2025 -> 2025-2026"
+  },
+  {
+   "section": "Forest alert layer (Sentinel-2 + radar + FIRMS)",
+   "figure": "winter 2025-2026 -> 2026-2027: alerts / high / fire / ha",
+   "value": "8 / 5 / 5 / 7.96",
+   "source": "outputs/forest_alerts_summary.json: by_period.winter 2025-2026 -> 2026-2027"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "Monitored area, ha",
+   "value": "1600.2",
+   "source": "outputs/urban_alerts_summary.json: monitored_area_ha"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "Alerts",
+   "value": "76",
+   "source": "outputs/urban_alerts_summary.json: total_alerts"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "Area, ha",
+   "value": "91.8",
+   "source": "outputs/urban_alerts_summary.json: total_area_ha"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "High tier",
+   "value": "8",
+   "source": "outputs/urban_alerts_summary.json: by_tier.high"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "D block: detected / tier / peak rise dB / days bright / ha",
+   "value": "2024-05-29 / high / 6.4 / 324 / 3.56",
+   "source": "outputs/urban_alerts.csv: row alert_id=UA-0032"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "After Sentinel-2 + footprint checks: alerts",
+   "value": "75",
+   "source": "outputs/urban_alerts_checked_summary.json: total_alerts"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "After checks: high tier",
+   "value": "7",
+   "source": "outputs/urban_alerts_checked_summary.json: by_tier.high"
+  },
+  {
+   "section": "Construction: FAST-NUCES test area",
+   "figure": "High alerts excluded",
+   "value": "1",
+   "source": "outputs/urban_alerts_checked_summary.json: checks.high_excluded"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Monitored area, ha",
+   "value": "88870.0",
+   "source": "outputs/urban_alerts_ict_summary.json: monitored_area_ha"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Radar alerts",
+   "value": "4,097",
+   "source": "outputs/urban_alerts_ict_summary.json: total_alerts"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Area, ha",
+   "value": "4028.64",
+   "source": "outputs/urban_alerts_ict_summary.json: total_area_ha"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "High tier",
+   "value": "457",
+   "source": "outputs/urban_alerts_ict_summary.json: by_tier.high"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts detected in 2023",
+   "value": "905",
+   "source": "outputs/urban_alerts_ict_summary.json: by_year.2023"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts detected in 2024",
+   "value": "1,348",
+   "source": "outputs/urban_alerts_ict_summary.json: by_year.2024"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts detected in 2025",
+   "value": "1,115",
+   "source": "outputs/urban_alerts_ict_summary.json: by_year.2025"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts detected in 2026",
+   "value": "729",
+   "source": "outputs/urban_alerts_ict_summary.json: by_year.2026"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "After checks: alerts",
+   "value": "3,929",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: total_alerts"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "After checks: area, ha",
+   "value": "3631.64",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: total_area_ha"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "After checks: high tier",
+   "value": "407",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: by_tier.high"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Excluded as green",
+   "value": "135",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: checks.excluded.green"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Excluded as water",
+   "value": "33",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: checks.excluded.water"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "On an existing building",
+   "value": "182",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: checks.site.existing building"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "High lowered to medium (existing building)",
+   "value": "36",
+   "source": "outputs/urban_alerts_ict_checked_summary.json: checks.high_lowered_existing_building"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts touching a 2026 building footprint",
+   "value": "0.681",
+   "source": "outputs/urban_ict_plausibility.json: building_hit_rate.all"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Same outlines at random spots (mean of 20)",
+   "value": "0.473",
+   "source": "outputs/urban_ict_plausibility.json: chance_hit_rate.mean"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Spearman, alert vs building density (4 km cells)",
+   "value": "0.64",
+   "source": "outputs/urban_ict_plausibility.json: cells_4km.spearman_alert_vs_building_density"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts per 1,000 ha, least built cells",
+   "value": "26.5",
+   "source": "outputs/urban_ict_plausibility.json: cells_4km.terciles.0.alerts_per_1000_ha"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts per 1,000 ha, middle cells",
+   "value": "48.5",
+   "source": "outputs/urban_ict_plausibility.json: cells_4km.terciles.1.alerts_per_1000_ha"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Alerts per 1,000 ha, most built cells",
+   "value": "62.1",
+   "source": "outputs/urban_ict_plausibility.json: cells_4km.terciles.2.alerts_per_1000_ha"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Test-area alerts found again by the ICT run",
+   "value": "73 of 76",
+   "source": "outputs/urban_ict_vs_test_area.json: test_alerts_also_in_ict_run.alerts, test_area_run.alerts"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "Test-area high alerts found again",
+   "value": "8 of 8",
+   "source": "outputs/urban_ict_vs_test_area.json: test_alerts_also_in_ict_run.high, test_area_run.high"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "D block in the ICT run: alert",
+   "value": "UA-1358",
+   "source": "outputs/urban_ict_vs_test_area.json: d_block_in_ict_run.0.alert_id"
+  },
+  {
+   "section": "Construction: all of ICT outside the park",
+   "figure": "D block in the ICT run: peak rise, dB",
+   "value": "6.2",
+   "source": "outputs/urban_ict_vs_test_area.json: d_block_in_ict_run.0.peak_rise_db"
+  }
+ ]
+}

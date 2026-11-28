@@ -18,9 +18,23 @@ def test_every_script_step_exists():
 def test_default_run_spends_no_credits_and_ends_with_the_document_figures():
     steps = rp.select_steps()
     assert "search" not in steps and "submit_hyp3" not in steps
-    assert steps[0] == "preprocess" and steps[-2:] == ["report", "doc_numbers"]
+    assert steps[0] == "preprocess" and steps[-3:] == ["report", "experiments", "doc_numbers"]
     assert steps.index("forest_alerts") < steps.index("db_sync") < steps.index("evidence")
     assert rp.select_steps(with_hyp3=True)[:2] == ["search", "submit_hyp3"]
+
+
+def test_pinned_runs_keep_the_committed_granule_list(tmp_path):
+    assert "search" not in rp.select_steps(with_hyp3=True, pinned=True)
+    assert "submit_hyp3" in rp.select_steps(with_hyp3=True, pinned=True)
+    (tmp_path / "inputs.json").write_text('{"firms_start": "2022-06-01", "firms_end": "2026-11-28"}')
+    assert rp.pinned_args("fetch_firms", tmp_path) == ["--start", "2022-06-01", "--end", "2026-11-28"]
+    assert rp.pinned_args("fetch_s2_ict", tmp_path) == ["--manifest", str(tmp_path / "manifests" / "s2_scenes_ict.json")]
+    assert rp.pinned_args("forest_alerts", tmp_path) == []
+
+
+def test_every_document_experiment_exists():
+    for name in rp.DOC_EXPERIMENTS:
+        assert (rp.EXPERIMENTS / name).is_file(), name
 
 
 def test_offline_drops_downloads():

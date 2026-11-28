@@ -2,7 +2,7 @@
 Zones = who owns which area, so an alert becomes a ticket for the right office.
 
 Official police-station, CDA-sector and forest-beat boundaries are not public, so the
-prototype builds CLEARLY ILLUSTRATIVE zones from open data (master doc, open item 6). Every
+prototype builds CLEARLY ILLUSTRATIVE zones from open data. Every
 zone carries illustrative=True and its source; reports and maps must say so. Real deployments
 replace config/zones.geojson with authority-supplied boundaries (same columns).
 
@@ -30,7 +30,10 @@ import config  # noqa: E402
 ZONES_PATH = config.CONFIG_DIR / "zones.geojson"
 OSM_CACHE = config.REFERENCE_DIR / "osm_ict_police.json"
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
-N_FOREST_BEATS = 4
+# shown names of the park's sections, west to east (the type key stays forest_beat; "beat" is
+# forestry jargon most readers don't know)
+FOREST_AREA_NAMES = ("west", "west-central", "east-central", "east")
+N_FOREST_BEATS = len(FOREST_AREA_NAMES)
 
 STATION_RE = re.compile(r"police\s*station|polie\s*station|\bthana\b|تھانہ", re.I)
 NOT_STATION_RE = re.compile(r"check\s*post|checkpoint|traffic|licen[cs]e|rescue|post office|anf|motorway|"
@@ -112,8 +115,8 @@ def build_zones():
         rows.append({"zone_type": "police_area", "name": f"Area nearest {name} (illustrative)",
                      "owner": name, "source": "Voronoi cell around OpenStreetMap police station (ODbL)",
                      "geometry": cell})
-    for i, beat in enumerate(forest_beats(park), 1):
-        rows.append({"zone_type": "forest_beat", "name": f"Margalla forest beat {i} of {N_FOREST_BEATS} (illustrative)",
+    for part, beat in zip(FOREST_AREA_NAMES, forest_beats(park)):
+        rows.append({"zone_type": "forest_beat", "name": f"Margalla {part} (illustrative)",
                      "owner": "Islamabad Wildlife Management Board / forest department (illustrative)",
                      "source": "OSM park outline cut into equal west-to-east sections", "geometry": beat})
     rows.append({"zone_type": "cda_control", "name": "CDA building control, ICT outside the park (illustrative)",

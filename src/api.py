@@ -351,8 +351,9 @@ def _offices(con):
     for zid, aid in con.execute("SELECT zone_id, alert_id FROM tickets UNION SELECT zone_id, alert_id FROM watchlist"):
         if aid in active:
             by_zone.setdefault(zid, set()).add(aid)
-    offices = [dict(r) for r in con.execute("SELECT zone_id, zone_type, name, owner, source FROM zones "
-                                            "ORDER BY zone_type, name")]
+    # forest areas west to east (their IDs follow that order), every other office by name
+    offices = [dict(r) for r in con.execute("SELECT zone_id, zone_type, name, owner, source FROM zones ORDER BY zone_type, "
+                                            "CASE zone_type WHEN 'forest_beat' THEN zone_id ELSE name END")]
     totals = {}
     for o in offices:
         ids = by_zone.get(o["zone_id"], set())

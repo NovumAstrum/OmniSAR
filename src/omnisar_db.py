@@ -5,7 +5,7 @@ SQLite for the prototype (data/omnisar.db); the schema is plain SQL with WKT geo
 moves to PostgreSQL/PostGIS (Huawei Cloud RDS) without redesign: spatial joins are done in
 Python with shapely here, ST_Intersects there.
 
-Flow (master doc 5.3 / 6.6):
+Flow:
   alert layers (forest_alerts.geojson, urban_alerts.geojson)
     -> alerts table (stable IDs: re-running detection never duplicates)
     -> alert_zones (which zones each alert falls in, with overlap ha)

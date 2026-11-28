@@ -17,3 +17,20 @@ def test_many_clear_scenes_pick_those_closest_to_1_december():
 def test_duplicate_dates_keep_the_clearer_and_cloudy_scenes_are_dropped():
     c = [("2021-12-21", 0.2, "a"), ("2021-12-21", 0.0, "b"), ("2021-12-01", 6.0, "cloudy")]
     assert select_scenes(c, 2021) == ["b"]
+
+
+def test_pick_dates_takes_exactly_the_listed_dates():
+    from fetch_s2_dry import pick_dates
+    c = [("2021-11-26", 0.2, "a"), ("2021-11-26", 0.1, "a-reprocessed"), ("2021-12-01", 9.0, "cloudy-but-listed"),
+         ("2021-12-06", 0.0, "not-listed")]
+    assert pick_dates(c, {"2021-11-26", "2021-12-01", "2021-12-11"}) == ["a-reprocessed", "cloudy-but-listed"]
+    assert pick_dates(c, set()) == []
+
+
+def test_listed_scenes_ignores_files_the_manifest_does_not_list(tmp_path):
+    import json
+    from fetch_s2_dry import listed_scenes
+    (tmp_path / "selected.json").write_text(json.dumps({"2021-2022": ["2021-12-06", "2021-11-26"]}))
+    for d in ("2021-11-26", "2021-12-06", "2022-01-10"):
+        (tmp_path / f"{d}.npz").write_bytes(b"")
+    assert [p.name for p in listed_scenes(tmp_path)] == ["2021-11-26.npz", "2021-12-06.npz"]

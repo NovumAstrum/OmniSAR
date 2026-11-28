@@ -1,7 +1,7 @@
 """
 Pipeline runner: every step from radar scenes to the viewer's database and a report, in order.
 
-Run the steps one at a time first (CLAUDE.md, "Run order") and check each output; use this to
+Run the steps one at a time first (--only <step>) and check each output; use this to
 re-run the chain once every step is trusted. Most steps reuse what earlier runs left on disk.
 
     python src/run_pipeline.py --list                      # the steps and what each needs
@@ -10,14 +10,20 @@ re-run the chain once every step is trusted. Most steps reuse what earlier runs 
     python src/run_pipeline.py --only db_sync,evidence
     python src/run_pipeline.py --offline                   # no downloads; report without the LLM
     python src/run_pipeline.py --with-hyp3                 # also search + submit: SPENDS HyP3 CREDITS
+    python src/run_pipeline.py --pinned                    # downloads fetch the inputs of the committed run
 
 Steps marked USB read data/raw_rtc (the symlink to the USB stick): plug it in, or start after
 them with --from. The database step copies data/omnisar.db to
 data/omnisar_backup_<time>_before_sync.db before it syncs.
 Stop the viewer server first: forest_alerts was killed for lack of memory at 8.2 GB while the
 viewer was running on this 16 GB laptop (2026-11-28; the park cube still unpacks to float64).
+
+--pinned (used by setup_omnisar.py --from-source): Sentinel-2 fetches take the scenes listed in
+reproduce/manifests/ instead of choosing the clearest ones again, and FIRMS stops at the date in
+reproduce/inputs.json, so a fresh download gets the inputs behind reproduce/expected_figures.json.
 """
 import argparse
+import json
 import sqlite3
 import subprocess
 import sys
@@ -29,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config  # noqa: E402
 
 SRC = Path(__file__).resolve().parent
+EXPERIMENTS = SRC.parent / "experiments"
+REPRODUCE = SRC.parent / "reproduce"
 USB, NET, CREDITS = "USB", "internet", "HyP3 credits"
 
 # step -> (what it needs, the script and arguments; None = run in this process, see run_step)
@@ -62,14 +70,22 @@ PLAN = {
     "db_sync": ((), ["omnisar_db.py", "sync"]),
     "evidence": ((), ["evidence.py"]),
     "report": ((NET,), ["report.py", "--days", "30"]),
+    "experiments": ((), None),                   # the analyses behind some document figures
     "doc_numbers": ((), ["doc_numbers.py"]),     # every figure the document quotes, with its source
 }
 STEPS = list(PLAN)
 HYP3_STEPS = ("search", "submit_hyp3")
+# experiments/ scripts whose outputs src/doc_numbers.py quotes
+DOC_EXPERIMENTS = ("hansen_park_loss.py", "s2_vs_radar.py", "firms_match.py",
+                   "urban_ict_vs_test_area.py", "urban_ict_plausibility.py")
+# Sentinel-2 fetch step -> the committed scene list it takes with --pinned
+S2_MANIFESTS = {"fetch_s2": "s2_scenes.json", "fetch_s2_urban": "s2_scenes_urban.json",
+                "fetch_s2_ict": "s2_scenes_ict.json"}
 
 
-def select_steps(from_step=None, to_step=None, only=None, with_hyp3=False, offline=False):
-    """The steps to run, in pipeline order. Downloads are dropped offline; HyP3 only on request."""
+def select_steps(from_step=None, to_step=None, only=None, with_hyp3=False, offline=False, pinned=False):
+    """The steps to run, in pipeline order. Downloads are dropped offline; HyP3 only on request;
+    pinned runs keep the committed granule list (no new search)."""
     if only:
         unknown = [s for s in only if s not in PLAN]
         if unknown:
@@ -82,6 +98,8 @@ def select_steps(from_step=None, to_step=None, only=None, with_hyp3=False, offli
             steps = [s for s in steps if s not in HYP3_STEPS]
     if offline:
         steps = [s for s in steps if not (s.startswith("fetch_") or s in HYP3_STEPS)]
+    if pinned:
+        steps = [s for s in steps if s != "search"]
     return steps
 
 
@@ -102,13 +120,23 @@ def backup_db(db_path=None):
     return dst
 
 
-def run_script(step, argv):
-    r = subprocess.run([sys.executable, str(SRC / argv[0]), *argv[1:]], cwd=config.PROJECT_ROOT)
+def pinned_args(step, reproduce=REPRODUCE):
+    """Extra arguments that make a download step fetch the committed run's inputs."""
+    if step in S2_MANIFESTS:
+        return ["--manifest", str(reproduce / "manifests" / S2_MANIFESTS[step])]
+    if step == "fetch_firms":
+        inputs = json.loads((reproduce / "inputs.json").read_text())
+        return ["--start", inputs["firms_start"], "--end", inputs["firms_end"]]
+    return []
+
+
+def run_script(step, argv, base=SRC):
+    r = subprocess.run([sys.executable, str(base / argv[0]), *argv[1:]], cwd=config.PROJECT_ROOT)
     if r.returncode != 0:
         raise SystemExit(f"step {step} failed (exit {r.returncode}); fix it and resume with --from {step}")
 
 
-def run_step(step, offline=False):
+def run_step(step, offline=False, pinned=False):
     print(f"\n{'=' * 60}\nSTEP: {step}\n{'=' * 60}", flush=True)
     needs, argv = PLAN[step]
     if USB in needs and not usb_ready():
@@ -116,10 +144,16 @@ def run_step(step, offline=False):
                          f"stick, or start after this step with --from")
     if argv is not None:
         if step == "db_sync":
-            print("database backed up to", backup_db())
+            print("database backed up to", backup_db(), flush=True)
         if step == "report" and offline:
             argv = [*argv, "--no-llm"]
+        if pinned:
+            argv = [*argv, *pinned_args(step)]
         run_script(step, argv)
+    elif step == "experiments":
+        for name in DOC_EXPERIMENTS:
+            print(f"-- experiments/{name}", flush=True)
+            run_script(step, [name, str(SRC)], base=EXPERIMENTS)
     elif step == "search":
         import search
         results = search.search_granules()
@@ -161,6 +195,8 @@ def main(argv=None):
     ap.add_argument("--only", help="comma-separated steps to run (in pipeline order)")
     ap.add_argument("--offline", action="store_true", help="skip downloads (cached data); report without the LLM")
     ap.add_argument("--with-hyp3", action="store_true", help="also run search + submit_hyp3 (SPENDS CREDITS)")
+    ap.add_argument("--pinned", action="store_true",
+                    help="downloads fetch the committed run's inputs (reproduce/manifests, reproduce/inputs.json)")
     ap.add_argument("--skip-hyp3", action="store_true", help=argparse.SUPPRESS)   # the old flag; now the default
     ap.add_argument("--dry-run", action="store_true", help="print the steps that would run, then stop")
     a = ap.parse_args(argv)
@@ -171,12 +207,12 @@ def main(argv=None):
     if a.from_step and a.to_step and STEPS.index(a.from_step) > STEPS.index(a.to_step):
         raise SystemExit("--from comes after --to")
     steps = select_steps(a.from_step, a.to_step, a.only.split(",") if a.only else None,
-                         with_hyp3=a.with_hyp3 and not a.skip_hyp3, offline=a.offline)
+                         with_hyp3=a.with_hyp3 and not a.skip_hyp3, offline=a.offline, pinned=a.pinned)
     print("Running pipeline steps:", ", ".join(steps) or "none")
     if a.dry_run:
         return
     for step in steps:
-        run_step(step, offline=a.offline)
+        run_step(step, offline=a.offline, pinned=a.pinned)
     print("\nPipeline complete.")
 
 

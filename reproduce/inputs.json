@@ -1,0 +1,23 @@
+{
+ "about": "Inputs behind reproduce/expected_figures.json. setup_omnisar.py and run_pipeline.py --pinned read this file.",
+ "run_date": "2026-11-28",
+ "python": "3.14.4",
+ "gdal": "3.12.2",
+ "sentinel1": {
+  "granules": "reproduce/manifests/granule_list.json",
+  "count": 123,
+  "track": "path 107, descending",
+  "first": "2022-06-09",
+  "last": "2026-11-10",
+  "hyp3": {"job_type": "RTC_GAMMA", "resolution_m": 20, "radiometry": "gamma0", "scale": "power",
+           "speckle_filter": false, "dem_matching": false, "credits_per_job": 15}
+ },
+ "sentinel2": {
+  "park": "reproduce/manifests/s2_scenes.json",
+  "urban_test_area": "reproduce/manifests/s2_scenes_urban.json",
+  "ict": "reproduce/manifests/s2_scenes_ict.json",
+  "source": "Earth Search (element84), collection sentinel-2-l2a, tile 43SCT"
+ },
+ "firms_start": "2022-06-01",
+ "firms_end": "2026-11-28"
+}

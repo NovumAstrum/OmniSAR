@@ -6,8 +6,15 @@ paths/dates/thresholds, so you only ever change one file when you want to
 re-target a different AOI, time range, or tune detection sensitivity.
 """
 from pathlib import Path
+import atexit
+import gc
 import json
 import geopandas as gpd
+
+# Free leftover raster and cube objects while the interpreter is still whole. Freed during
+# shutdown instead, their cleanup fails and prints empty "Error in sys.excepthook" lines
+# (Python 3.14; seen 2026-11-28 after stack.py and after run_pipeline's in-process steps).
+atexit.register(gc.collect)
 
 # --- Paths ---
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

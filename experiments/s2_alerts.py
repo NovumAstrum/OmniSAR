@@ -3,7 +3,6 @@ Operational test of Sentinel-2 dry-season alerts: consecutive winters, dNBR thre
 minimum patch size. Counts alert patches per year and how many touch Hansen loss
 (year Y-1..Y+1, 1-pixel tolerance). Optional: require radar agreement.
 """
-import glob
 import sys
 import warnings
 
@@ -13,6 +12,7 @@ from scipy import ndimage
 
 sys.path.insert(0, sys.argv[1])
 import config  # noqa: E402
+import fetch_s2_dry  # noqa: E402
 import change_detect as cd  # noqa: E402
 import validate  # noqa: E402
 from rasterio.features import geometry_mask  # noqa: E402
@@ -31,7 +31,7 @@ stable = zone & (hansen == 0)
 
 VALID_SCL = (4, 5, 6, 7)
 per = {}
-for f in sorted(glob.glob(str(config.STACKED_DIR / "s2_scenes" / "*.npz"))):
+for f in fetch_s2_dry.listed_scenes():          # the scenes selected.json lists, nothing else
     z = np.load(f)
     ok = np.isin(z["scl"], VALID_SCL) & (z["red"] > 0) & (z["nir"] > 0)
     nir, sw = (np.where(ok, z[b], np.nan).astype("float32") for b in ("nir", "swir22"))

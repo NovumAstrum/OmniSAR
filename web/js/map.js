@@ -597,7 +597,7 @@ function buildContext() {
   const root = document.getElementById('context-layers');
   const flip = (k, fn) => (on) => { S[k] = on; syncControls(); fn(); persist(); };
   const zoneSel = isAdmin() ? h('select', { id: 'f-zones', onchange: (e) => { S.zones = e.target.value; highlighted = null; renderZones(); persist(); } },
-    [['none', 'None'], ['police_area', 'Police areas'], ['forest_beat', 'Forest beats'], ['cda_control', 'CDA building control']]
+    [['none', 'None'], ['police_area', 'Police areas'], ['forest_beat', 'Forest areas'], ['cda_control', 'CDA building control']]
       .map(([v, l]) => h('option', { value: v, selected: v === S.zones }, l))) : null;
   clear(root,
     toggleRow('fires', 'Fire hotspots', s('svg', { viewBox: '0 0 14 14' }, s('circle', { cx: 7, cy: 7, r: 2.6, fill: COL.ink })), S.fires, flip('fires', renderFires)),

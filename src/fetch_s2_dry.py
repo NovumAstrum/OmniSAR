@@ -17,8 +17,13 @@ data/stacked/s2_scenes_ict. Reads 20 m data only -- red (B04) from its 20 m COG 
 download (~37 s per scene on 2026-11-26, where one full 10 m band timed out). Readers cast to
 float before any arithmetic (uint16 differences wrap around).
 
+--manifest FILE (a selected.json from an earlier run, e.g. reproduce/manifests/s2_scenes.json):
+fetch exactly the dates listed there instead of choosing the clearest scenes again. That is how a
+new machine gets the scenes behind the committed results.
+
 Run: python src/fetch_s2_dry.py   (needs the cube from stack.py)
      python src/fetch_s2_dry.py --urban | --ict
+     python src/fetch_s2_dry.py --manifest reproduce/manifests/s2_scenes.json
 """
 import json
 import sys
@@ -77,9 +82,30 @@ def select_scenes(candidates, year, k=PER_SEASON):
     return [payload for _, (_, payload) in sorted(best_per_date.items(), key=rank)[:k]]
 
 
+def pick_dates(candidates, dates):
+    """
+    candidates as for select_scenes. The scene for each date in dates (the least cloudy when a
+    date has several, as select_scenes keeps), in date order; no cloud limit, since these dates
+    were chosen before. Dates with no scene are left out.
+    """
+    best = {}
+    for d, cloud, payload in candidates:
+        if d in dates and (d not in best or cloud < best[d][0]):
+            best[d] = (cloud, payload)
+    return [best[d][1] for d in sorted(best)]
+
+
 def load_manifest(out_dir=None):
     m = Path(out_dir) / "selected.json" if out_dir else MANIFEST
     return json.loads(m.read_text()) if m.exists() else {}
+
+
+def listed_scenes(out_dir=None):
+    """The scene files selected.json lists, in date order. Other .npz files in the folder (left by
+    an older selection rule) are ignored: they are not in the data pack either."""
+    out_dir = Path(out_dir or OUT_DIR)
+    dates = sorted(d for ds in load_manifest(out_dir).values() for d in ds)
+    return [out_dir / f"{d}.npz" for d in dates if (out_dir / f"{d}.npz").exists()]
 
 
 def remove_offset(a, offset, store_dtype="float32"):
@@ -101,7 +127,9 @@ def grid_of(cube_path=None, grid_path=None):
         return g.rio.crs, g.rio.transform(), g.shape
 
 
-def main(cube_path=None, out_dir=None, area_path=None, grid_path=None, bands=None, store_dtype="float32"):
+def main(cube_path=None, out_dir=None, area_path=None, grid_path=None, bands=None, store_dtype="float32",
+         fixed=None):
+    """fixed: {season: [dates]} to fetch exactly those scenes (see --manifest); None chooses them."""
     import pystac_client
     import rasterio
     from rasterio.enums import Resampling
@@ -118,14 +146,19 @@ def main(cube_path=None, out_dir=None, area_path=None, grid_path=None, bands=Non
     area = gpd.read_file(area_path).to_crs(4326) if area_path else config.load_aoi()
     bbox = list(area.total_bounds)
     picked, manifest = [], {}
-    for y in range(FIRST_WINTER, LAST_WINTER + 1):
+    years = sorted(int(s[:4]) for s in fixed) if fixed is not None else range(FIRST_WINTER, LAST_WINTER + 1)
+    for y in years:
+        want = fixed.get(season_name(y), []) if fixed is not None else None
         items = [it for it in cat.search(collections=["sentinel-2-l2a"], bbox=bbox,
                                          datetime=f"{y}-11-01/{y}-12-31",
-                                         query={"eo:cloud_cover": {"lt": MAX_CLOUD}},
+                                         query=None if fixed is not None else {"eo:cloud_cover": {"lt": MAX_CLOUD}},
                                          max_items=200).items() if f"_{TILE}_" in it.id]
-        chosen = select_scenes([(it.properties["datetime"][:10], it.properties["eo:cloud_cover"], it)
-                                for it in items], y)
+        cands = [(it.properties["datetime"][:10], it.properties["eo:cloud_cover"], it) for it in items]
+        chosen = pick_dates(cands, set(want)) if fixed is not None else select_scenes(cands, y)
         manifest[season_name(y)] = sorted(it.properties["datetime"][:10] for it in chosen)
+        if fixed is not None and manifest[season_name(y)] != sorted(want):
+            print(f"  {season_name(y)}: not found on Earth Search: "
+                  f"{sorted(set(want) - set(manifest[season_name(y)]))}", flush=True)
         picked += [(season_name(y), it) for it in chosen]
     print("selected:", manifest, flush=True)
 
@@ -184,14 +217,17 @@ if __name__ == "__main__":
                    help="urban test area: grid of data/stacked/urban_cube.nc, output data/stacked/s2_scenes_urban")
     g.add_argument("--ict", action="store_true",
                    help="all of ICT: grid of data/stacked/preprocessed_ict, output data/stacked/s2_scenes_ict")
+    ap.add_argument("--manifest", type=Path,
+                    help="fetch exactly the scenes in this selected.json (e.g. reproduce/manifests/s2_scenes.json)")
     a = ap.parse_args()
+    fixed = json.loads(a.manifest.read_text()) if a.manifest else None
     if a.urban:
-        main(config.URBAN_CUBE_PATH, config.STACKED_DIR / "s2_scenes_urban", config.URBAN_AREA_PATH)
+        main(config.URBAN_CUBE_PATH, config.STACKED_DIR / "s2_scenes_urban", config.URBAN_AREA_PATH, fixed=fixed)
     elif a.ict:
         tifs = sorted((config.STACKED_DIR / "preprocessed_ict").glob("*_VV.tif"))
         if not tifs:
             sys.exit("no data/stacked/preprocessed_ict/*_VV.tif: run python src/preprocess.py --ict first")
         main(out_dir=ICT_OUT_DIR, area_path=config.CROP_AOI_PATH, grid_path=tifs[0], bands=ICT_BANDS,
-             store_dtype="uint16")
+             store_dtype="uint16", fixed=fixed)
     else:
-        main()
+        main(fixed=fixed)

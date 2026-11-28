@@ -4,7 +4,6 @@ Fair comparison: per sensor, set the change threshold so that 1% of stable fores
 then report the share of Hansen-loss pixels flagged. Before/after = clean winters that do
 not overlap the loss year (e.g. 2024 loss: winter 2022-23 vs winter 2024-25).
 """
-import glob
 import json
 import sys
 import warnings
@@ -15,6 +14,7 @@ from scipy import ndimage
 
 sys.path.insert(0, sys.argv[1])
 import config  # noqa: E402
+import fetch_s2_dry  # noqa: E402
 import change_detect as cd  # noqa: E402
 import validate  # noqa: E402
 from rasterio.features import geometry_mask  # noqa: E402
@@ -33,7 +33,7 @@ stable = forest & park & (hansen == 0)
 # --- Sentinel-2 seasonal composites (median of up to 3 clear winter scenes) ---
 VALID_SCL = (4, 5, 6, 7)   # vegetation, bare soil, water, unclassified; drops cloud, shadow, dark
 per_season = {}
-for f in sorted(glob.glob(str(config.STACKED_DIR / "s2_scenes" / "*.npz"))):
+for f in fetch_s2_dry.listed_scenes():          # the scenes selected.json lists, nothing else
     z = np.load(f)
     ok = np.isin(z["scl"], VALID_SCL) & (z["red"] > 0) & (z["nir"] > 0)
     red, nir, sw = (np.where(ok, z[b], np.nan).astype("float32") for b in ("red", "nir", "swir22"))

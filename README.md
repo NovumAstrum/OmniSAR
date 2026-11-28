@@ -28,7 +28,29 @@ The figures the competition document quotes are in `outputs/doc_numbers.md`, eac
 and key it comes from (`python src/doc_numbers.py` rebuilds it). This README quotes none, so it
 cannot go stale.
 
-## Setup
+## Reproduce the results
+
+```bash
+python3 setup_omnisar.py --pack
+```
+
+The starter installs the exact package versions (`requirements-lock.txt`), downloads the data pack
+from Zenodo (about 4.3 GB, checked file by file against `reproduce/data_pack.json`), runs the whole
+pipeline offline and the tests, and then compares every figure in `outputs/doc_numbers.md` with the
+committed run (`reproduce/expected_figures.json`). It ends with the command that starts the viewer.
+No accounts, keys or credits are needed. Expect about an hour plus the download. It needs about
+16 GB of RAM and 15 GB of free disk, and was made on Python 3.14 (with another version, add
+`--loose`). If it is interrupted, run it again: it resumes.
+
+- `--pack-dir DIR`: the data pack's zip parts are already on disk (a USB stick, a shared drive).
+- `--from-source`: fetch the inputs from the original services with your own accounts. It asks
+  for your NASA Earthdata login and FIRMS key, orders the same 123 radar scenes from HyP3 (1,845 of
+  your HyP3 credits; it asks before submitting), and fetches the listed Sentinel-2 scenes. Figures
+  can differ slightly from the committed run, because HyP3 runs today's processing software.
+
+What is pinned, and how to publish a new data pack: `reproduce/README.md`.
+
+## Setup (development)
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -50,8 +72,8 @@ python src/run_pipeline.py --with-hyp3       # also orders radar scenes: SPENDS 
 ```
 
 The database step backs `data/omnisar.db` up first. Stop the viewer before a full run: on a 16 GB
-laptop the forest step ran out of memory while the viewer was running. `CLAUDE.md` lists every step as a separate command, with what each
-one writes.
+laptop the forest step ran out of memory while the viewer was running. Each script's docstring
+says what it reads and writes; `--only <step>` runs one step on its own.
 
 Viewer and API:
 
@@ -89,6 +111,7 @@ the official park area. Hectares are reported "within the OSM park boundary".
 | `src/api.py`, `evidence.py`, `imagery.py`, `places.py`, `buildings.py`, `web/` | Viewer backend and front end |
 | `src/review_sites.py` | Desk-review sheet (Google Earth) and its scoring |
 | `src/doc_numbers.py`, `run_pipeline.py` | Document figures with sources; the whole chain in one command |
+| `setup_omnisar.py`, `reproduce/` | Starter script; pinned inputs, data pack, expected figures |
 | `experiments/` | The analyses behind design choices (see its README) |
 | `config/` | Park and ICT outlines, routing rules, zones |
 

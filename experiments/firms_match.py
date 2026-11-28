@@ -3,7 +3,6 @@ Do our alerts sit on fires? For each alert patch: any FIRMS hotspot within RADIU
 the window between the two winters (S2) or in the 6 months up to detection (radar)?
 Compared with the chance rate for random stable-forest spots of the same count.
 """
-import glob
 import sys
 import warnings
 
@@ -14,6 +13,7 @@ from scipy import ndimage
 
 sys.path.insert(0, sys.argv[1])
 import config  # noqa: E402
+import fetch_s2_dry  # noqa: E402
 import change_detect as cd  # noqa: E402
 import validate  # noqa: E402
 from rasterio.features import geometry_mask  # noqa: E402
@@ -64,7 +64,7 @@ def chance(n_spots, t0, t1, trials=300):
 rows = []
 # --- Sentinel-2 alert patches (dNBR <= -0.35, >= 6 px), consecutive winters ---
 per = {}
-for f in sorted(glob.glob(str(config.STACKED_DIR / "s2_scenes" / "*.npz"))):
+for f in fetch_s2_dry.listed_scenes():          # the scenes selected.json lists, nothing else
     z = np.load(f)
     ok = np.isin(z["scl"], (4, 5, 6, 7)) & (z["red"] > 0) & (z["nir"] > 0)
     nir, sw = (np.where(ok, z[b], np.nan).astype("float32") for b in ("nir", "swir22"))

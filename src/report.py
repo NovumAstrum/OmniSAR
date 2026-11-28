@@ -1,7 +1,7 @@
 """
 Periodic briefing for zone owners: numbers from the database, words from an LLM (optional).
 
-Rule (master doc 6.7): every figure comes from the DB; the LLM only phrases it. Enforced:
+Rule: every figure comes from the DB; the LLM only phrases it. Enforced:
 check_numbers() extracts every number from the LLM text and refuses the text if any number is
 not in the structured data (IDs and dates are checked too). On refusal, or with no API key,
 the deterministic template report is used, so a report is always produced.

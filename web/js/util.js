@@ -76,8 +76,8 @@ export const isoDay = (d) => d.toISOString().slice(0, 10);
 export const dayNum = (iso) => Date.parse(String(iso).slice(0, 10) + 'T00:00:00Z') / 86400000;
 export const numDay = (n) => isoDay(new Date(n * 86400000));
 
-export const ROLE_NAMES = { admin: 'Admin', analyst: 'Admin', forest_beat: 'Forest beat', cda_control: 'CDA building control', police_area: 'Police station' };
-export const ZONE_NAMES = { forest_beat: 'Forest beat', cda_control: 'CDA building control', police_area: 'Police area' };
+export const ROLE_NAMES = { admin: 'Admin', analyst: 'Admin', forest_beat: 'Forest office', cda_control: 'CDA building control', police_area: 'Police station' };
+export const ZONE_NAMES = { forest_beat: 'Forest area', cda_control: 'CDA building control', police_area: 'Police area' };
 export const ZONE_TYPES = Object.keys(ZONE_NAMES);
 export const STATUS_NAMES = {
   pending_approval: 'Pending approval', new: 'New', acknowledged: 'Acknowledged',

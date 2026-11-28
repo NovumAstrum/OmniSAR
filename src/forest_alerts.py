@@ -2,7 +2,7 @@
 Forest alert layer: Sentinel-2 + radar + FIRMS -> dated alert patches with a confidence tier
 and a cause, ready for zones/tickets.
 
-Why three sensors (evidence in experiments/, numbers in CLAUDE.md):
+Why three sensors (evidence in experiments/, figures in outputs/doc_numbers.md):
   * Sentinel-2 dry-season NBR change sees the partial canopy loss (fire scars, thinning) that
     dominates in Margalla: 80-100% of Hansen 2023-25 loss pixels at 1% false alarms.
   * FIRMS active-fire hotspots say whether a fire was seen there in between: 41 of 44 S2

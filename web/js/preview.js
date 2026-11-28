@@ -1,11 +1,14 @@
 // Hover card for list rows (tickets, watchlist, feedback, reports): the alert's outline on a small
-// map plus its key facts, so a row can be judged without leaving the list.
+// map plus its key facts, so a row can be judged without leaving the list. Like Wikipedia's page
+// previews, it stays open while the pointer is on it (a short grace period covers the way from the
+// row to the card), and a click on it opens the row.
 import * as api from './api.js';
 import { h, clear, fmtDate, TYPE_NAMES, STATUS_NAMES } from './util.js';
 
 const COL = { high: '#C93434', medium: '#D4920A' };
 const cache = new Map();
-let card, info, mapEl, mini, shape, timer, currentId = null;
+let card, info, mapEl, mini, shape, showTimer, hideTimer, owner = null, currentId = null;
+const SHOW_MS = 280, HIDE_MS = 250;
 
 function ensure() {
   if (card) return;
@@ -18,7 +21,16 @@ function ensure() {
   const style = document.documentElement.dataset.theme === 'dark' ? 'alidade_smooth_dark' : 'alidade_smooth';
   L.tileLayer(`https://tiles.stadiamaps.com/tiles/${style}/{z}/{x}/{y}{r}.png`, { maxZoom: 20 }).addTo(mini);
   mini.setView([33.69, 73.05], 11);
+  card.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  card.addEventListener('mouseleave', later);
+  card.addEventListener('click', () => { const row = owner; hide(); row?.click(); });
   window.addEventListener('scroll', hide, true);
+}
+/** Hide after the grace period, unless the pointer reaches the card or a row first. */
+function later() {
+  clearTimeout(showTimer);
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(hide, HIDE_MS);
 }
 
 function place(x, y) {
@@ -66,8 +78,10 @@ async function show(id, extra, x, y) {
 }
 
 export function hide() {
-  clearTimeout(timer);
+  clearTimeout(showTimer);
+  clearTimeout(hideTimer);
   currentId = null;
+  owner = null;
   if (card) card.hidden = true;
 }
 
@@ -77,10 +91,12 @@ export function attach(el, alertId, extra) {
   el.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
   el.addEventListener('mouseenter', (e) => {
     x = e.clientX; y = e.clientY;
-    clearTimeout(timer);
-    timer = setTimeout(() => show(alertId, extra, x, y), 280);
+    clearTimeout(hideTimer);
+    clearTimeout(showTimer);
+    if (owner === el && card && !card.hidden) return;        // back on the row whose card is open
+    showTimer = setTimeout(() => { owner = el; show(alertId, extra, x, y); }, SHOW_MS);
   });
-  el.addEventListener('mouseleave', hide);
+  el.addEventListener('mouseleave', later);
   return el;
 }
 export function forget(id) { cache.delete(id); }

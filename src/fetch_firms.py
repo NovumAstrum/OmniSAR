@@ -4,7 +4,7 @@ NASA FIRMS active-fire hotspots for the park (plus a margin), for a date range.
 Why: Margalla loses canopy mostly to fire (press: 146 fires in 3 years), much of it partial
 (scorch), which radar barely sees and Hansen often does not count. FIRMS says where and when a
 fire was burning from space, so it can confirm or explain other alerts, and it is a fire alert
-layer in its own right (master doc, Branch C).
+layer in its own right.
 
 Needs a free key in .env as FIRMS_MAP_KEY (https://firms.modaps.eosdis.nasa.gov/api/map_key/).
 The key is never printed or logged.

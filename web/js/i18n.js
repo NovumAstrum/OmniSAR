@@ -17,7 +17,7 @@ const UR = {
   // rail, top bar, notice
   'Map': 'نقشہ', 'Tickets': 'ٹکٹس', 'Ticket': 'ٹکٹ', 'Watchlist': 'واچ لسٹ', 'Reports': 'رپورٹس',
   'Feedback': 'فیڈبیک', 'Zones': 'زونز', 'Zone': 'زون', 'Method': 'طریقۂ کار',
-  'Admin': 'ایڈمن', 'Forest beat': 'فارسٹ بیٹ', 'Forest beats': 'فارسٹ بیٹس',
+  'Admin': 'ایڈمن', 'Forest office': 'محکمہ جنگلات کا دفتر', 'Forest area': 'جنگلاتی علاقہ', 'Forest areas': 'جنگلاتی علاقے',
   'CDA building control': 'سی ڈی اے بلڈنگ کنٹرول', 'Police station': 'تھانہ',
   'Police area': 'تھانے کا علاقہ', 'Police areas': 'تھانوں کے علاقے',
   'Demo role': 'ڈیمو کردار', 'Office': 'دفتر', 'Offices': 'دفاتر',

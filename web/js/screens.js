@@ -382,7 +382,7 @@ function editZone(p) {
 }
 
 const MAX_BOUNDARY_FILE = 10 * 1024 * 1024;
-const PLURAL = { forest_beat: 'forest beats', cda_control: 'CDA building control zones', police_area: 'police areas' };
+const PLURAL = { forest_beat: 'forest areas', cda_control: 'CDA building control zones', police_area: 'police areas' };
 const plural = (types) => types.map((t) => PLURAL[t] || t).join(', ');
 function uploadZones() {
   const input = h('input', { type: 'file', accept: '.geojson,.json,application/geo+json,application/json', hidden: true });

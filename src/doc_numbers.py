@@ -24,7 +24,7 @@ MAKES = {  # file -> the command that writes it
     "validation_hansen.json": "python src/validate.py",
     "s2_vs_radar.csv": "python experiments/s2_vs_radar.py \"$PWD/src\"",
     "firms_match.csv": "python experiments/firms_match.py \"$PWD/src\"",
-    "hansen_park_loss_by_year.csv": "(no script in the repo makes it: an ad-hoc analysis)",
+    "hansen_park_loss_by_year.csv": "python experiments/hansen_park_loss.py \"$PWD/src\"",
     "forest_alerts_summary.json": "python src/forest_alerts.py",
     "urban_alerts_summary.json": "python src/urban_detect.py",
     "urban_alerts.csv": "python src/urban_detect.py",
@@ -104,12 +104,11 @@ def forest(s):
     name = "hansen_park_loss_by_year.csv"
     if (rows := s.csv(name)) is not None:
         years = [int(r["year"]) for r in rows]
-        note = " (no script in the repo makes this file)"
         s.add(f"Hansen loss inside the park {min(years)}-{max(years)}, ha",
-              round(sum(float(r["ha"]) for r in rows), 2), f"outputs/{name}: sum of column ha{note}")
+              round(sum(float(r["ha"]) for r in rows), 2), f"outputs/{name}: sum of column ha")
         last = max(rows, key=lambda r: int(r["year"]))
         s.add(f"Hansen loss inside the park in {last['year']}, ha", float(last["ha"]),
-              f"outputs/{name}: row year={last['year']}{note}")
+              f"outputs/{name}: row year={last['year']}")
 
 
 def forest_alerts(s):

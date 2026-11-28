@@ -18,7 +18,7 @@ Area-level only: an alert is a place where something was built, not a judgement 
 built it or whether it was allowed (that is for the zone owner, e.g. CDA, to decide).
 
 Inputs: an urban cube built by stack.build_cube from preprocess output for config.URBAN_AREA_PATH
-(see run order in CLAUDE.md). Outputs:
+(python src/preprocess.py --urban, then python src/stack.py --urban). Outputs:
   data/vectors/urban_alerts.geojson, outputs/urban_alerts.csv, outputs/urban_alerts.kml,
   outputs/urban_alerts_summary.json
 Run: python src/urban_detect.py
@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config  # noqa: E402
 
 URBAN_RISE_DB = 3.0          # sustained VV rise vs same-season baseline
-URBAN_MIN_PATCH_PX = 4       # 4 x 20 m px = 0.16 ha (a large house is sub-pixel; see master doc)
+URBAN_MIN_PATCH_PX = 4       # 4 x 20 m px = 0.16 ha (a large house is sub-pixel)
 HIGH_TIER_PEAK_DB = 6.0      # peak rise needed for "high"...
 HIGH_TIER_MIN_DAYS = 90      # ...and at least this long bright (a parked truck lasts days)
 PERSIST_FRACTION = 0.5       # "persistent" if the last 6 scenes keep >= half the peak rise
