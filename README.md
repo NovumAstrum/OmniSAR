@@ -4,7 +4,7 @@ Team OKB 634, Huawei ICT Competition 2026–27 (Innovation track, Middle East & 
 
 OmniSAR watches Islamabad Capital Territory with Sentinel-1 radar, which sees through cloud and
 monsoon rain. It turns sustained changes into alerts and sends each alert to the office that owns
-the land: a forest beat, CDA building control or a police station. Every figure in its reports is
+the land: a forest office, CDA building control or a police station. Every figure in its reports is
 checked against the database before it goes out.
 
 Two detectors share one pipeline:
@@ -35,7 +35,7 @@ python3 setup_omnisar.py --pack
 ```
 
 The starter installs the exact package versions (`requirements-lock.txt`), downloads the data pack
-from Zenodo (about 4.3 GB, checked file by file against `reproduce/data_pack.json`), runs the whole
+from Zenodo (4.47 GB in 5 parts, checked file by file against `reproduce/data_pack.json`), runs the whole
 pipeline offline and the tests, and then compares every figure in `outputs/doc_numbers.md` with the
 committed run (`reproduce/expected_figures.json`). It ends with the command that starts the viewer.
 No accounts, keys or credits are needed. Expect about an hour plus the download. It needs about
@@ -129,6 +129,8 @@ the official park area. Hectares are reported "within the OSM park boundary".
 - Area-level only: no owner, parcel or personal data anywhere in the system.
 
 ## Data and licences
+
+The code is under the MIT licence (`LICENSE`). The data keep their own licences:
 
 Contains modified Copernicus Sentinel-1 and Sentinel-2 data (ESA), processed by ASF HyP3. NASA
 FIRMS fire hotspots. Hansen/UMD/Google/USGS/NASA Global Forest Change. ESA WorldCover 2021.

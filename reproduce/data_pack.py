@@ -146,7 +146,8 @@ def build(out_dir, data_dir=DATA, max_bytes=MAX_PART_BYTES, pack_json=PACK_JSON,
 
 def load(pack_json=PACK_JSON):
     if not Path(pack_json).exists():
-        raise SystemExit(f"{pack_json} is missing: the data pack has not been built yet")
+        raise SystemExit("reproduce/data_pack.json is missing from this copy of the code, so the data pack "
+                         "cannot be checked (maintainers: python reproduce/data_pack.py build, then commit it)")
     return json.loads(Path(pack_json).read_text())
 
 
