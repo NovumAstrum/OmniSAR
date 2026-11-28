@@ -1,0 +1,43 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Large downloaded/derived data -- regenerate via pipeline, don't commit
+# a symlink to the USB stick: ignore the link itself, not only what is inside it
+data/raw_rtc
+data/stacked/*
+data/reference/*
+data/vectors/*
+!data/stacked/.gitkeep
+!data/reference/.gitkeep
+!data/vectors/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
+
+# Local virtualenv
+.venv/
+
+# Downloaded reference archives (e.g. WDPA) -- data, do not commit
+ZipFiles/
+
+# Full-scene zips while downloading (deleted after cropping)
+data/download_tmp/
+
+# The database, its backups and copies, job state, granule lists and site photos -- data, do not commit
+data/*.db
+data/*.db-*
+data/*.json
+data/photos/
+
+# Old code snapshots made by hand before the repo had version control
+omnisar_code_dump.txt
+omnisar_code_*.zip
+
+# Local tool settings (machine-specific paths)
+.claude/
+
+# Working notes and the project background document: kept local, not published
+CLAUDE.md
+OmniSAR-master-doc.md

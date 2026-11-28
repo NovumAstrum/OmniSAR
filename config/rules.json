@@ -1,0 +1,13 @@
+{
+  "_note": "Routing rules: which zone owners get an alert. High tier -> ticket, medium -> watchlist (precision first). Zones are illustrative until authority boundaries are supplied.",
+  "require_admin_approval": false,
+  "acknowledge_within_days": 7,
+  "require_note_for_outcomes": true,
+  "_construction_routing": "promoted: construction alerts reach offices only once the admin promotes them (their precision across ICT is not known yet); by_tier: like forest alerts",
+  "construction_routing": "promoted",
+  "rules": [
+    {"alert_type": "forest", "cause": "fire", "route_to": ["forest_beat"]},
+    {"alert_type": "forest", "cause": "no fire detected", "route_to": ["forest_beat", "police_area"]},
+    {"alert_type": "construction", "route_to": ["cda_control", "police_area"]}
+  ]
+}

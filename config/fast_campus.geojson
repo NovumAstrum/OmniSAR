@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "fast_campus",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "name": "FAST-NUCES Islamabad campus", "source": "OpenStreetMap way 212033242 (ODbL), via Nominatim, fetched 2026-11-24", "use": "urban detector validation area" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ 73.0143968, 33.6564507 ], [ 73.0154375, 33.6549682 ], [ 73.0184952, 33.656506 ], [ 73.0182341, 33.6568576 ], [ 73.0174224, 33.657951 ], [ 73.0143968, 33.6564507 ] ] ] } }
+]
+}
