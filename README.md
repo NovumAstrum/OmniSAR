@@ -2,19 +2,27 @@
 
 Team OKB 634, Huawei ICT Competition 2026–27 (Innovation track, Middle East & Central Asia).
 
-OmniSAR watches Islamabad Capital Territory with Sentinel-1 radar, which sees through cloud and
-monsoon rain. It turns sustained changes into alerts and sends each alert to the office that owns
-the land: a forest office, CDA building control or a police station. Every figure in its reports is
-checked against the database before it goes out.
+OmniSAR turns free satellite radar into action. Sentinel-1 sees through cloud and monsoon rain and
+images the world's land on a regular schedule. OmniSAR turns sustained changes on the ground into
+alerts and sends each alert to the office that owns the land: a forest office, the building-control
+authority or a police station. Every figure in its reports is checked against the database before
+it goes out.
+
+It is built for Pakistan and other developing countries, where the imagery is free but rarely
+reaches the people who could act on it in time. This repository is the **pilot**, run on
+Islamabad Capital Territory (ICT). Its size was set by the team's hardware (a laptop, a USB stick
+and a home connection), not by the method: every input is free and global, and the detectors and
+the routing are not written for Islamabad. What a new region changes is listed under
+[Beyond the pilot](#beyond-the-pilot).
 
 Two detectors share one pipeline:
 
-- **Forest loss** in Margalla Hills National Park. Sentinel-2 dry-season burn index (dNBR) finds
-  partial canopy loss; radar (VH) is the all-weather, high-confidence check; NASA FIRMS hotspots
-  say whether a fire caused it. An alert is *high* when a second independent source agrees.
-- **New construction** across ICT outside the park. A sustained rise in radar VV backscatter:
-  an open concrete or steel frame acts as a corner reflector and lights up. Sentinel-2 and building
-  footprints then exclude alerts on green land, water and existing buildings.
+- **Forest loss**, piloted in Margalla Hills National Park. Sentinel-2 dry-season burn index (dNBR)
+  finds partial canopy loss; radar (VH) is the all-weather, high-confidence check; NASA FIRMS
+  hotspots say whether a fire caused it. An alert is *high* when a second independent source agrees.
+- **New construction**, piloted across ICT outside the park. A sustained rise in radar VV
+  backscatter: an open concrete or steel frame acts as a corner reflector and lights up. Sentinel-2
+  and building footprints then exclude alerts on green land, water and existing buildings.
 
 ```
 Sentinel-1 (HyP3 RTC) ─► preprocess ─► change detection ─┐
@@ -35,7 +43,8 @@ python3 setup_omnisar.py --pack
 ```
 
 The starter installs the exact package versions (`requirements-lock.txt`), downloads the data pack
-from Zenodo (4.47 GB in 5 parts, checked file by file against `reproduce/data_pack.json`), runs the whole
+from Zenodo ([10.5281/zenodo.24715100](https://doi.org/10.5281/zenodo.24715100), 4.47 GB in 5 parts,
+checked file by file against `reproduce/data_pack.json`), runs the whole
 pipeline offline and the tests, and then compares every figure in `outputs/doc_numbers.md` with the
 committed run (`reproduce/expected_figures.json`). It ends with the command that starts the viewer.
 No accounts, keys or credits are needed. Expect about an hour plus the download. It needs about
@@ -117,8 +126,28 @@ the official park area. Hectares are reported "within the OSM park boundary".
 
 `data/` and `outputs/` hold downloads and results and are not committed.
 
+## Beyond the pilot
+
+Every input is free and covers the world: Sentinel-1 and Sentinel-2 (ESA Copernicus), NASA FIRMS,
+ESA WorldCover, Hansen Global Forest Change, Microsoft building footprints and OpenStreetMap. The
+pipeline, the routing rules and the viewer are not tied to a place. A new region changes:
+
+- **Settings the pilot fixes:** the area outlines (`config/`), the radar track (path 107,
+  descending), the Sentinel-2 tile (43SCT) and the metric coordinate system (UTM zone 43N). A
+  country-wide run works tile by tile, as the ICT run already does in 4 km tiles.
+- **Office boundaries:** the pilot's zones are illustrative; official ones can be uploaded in the
+  viewer.
+- **Thresholds:** they were set and checked on Margalla forest and Islamabad's built-up area, so
+  each new landscape (desert, high mountains, irrigated plains) needs its own check before its
+  alerts are trusted.
+- **Storage and compute:** the reason for the pilot's size. A national run would keep imagery in
+  Huawei Cloud OBS, alerts and routing in RDS for PostgreSQL with PostGIS, and run the pipeline as
+  ModelArts jobs.
+
 ## Limits, stated plainly
 
+- Accuracy is measured for the pilot only: forest loss in Margalla, construction in ICT. No other
+  region has been run yet.
 - Zones are illustrative, built from OpenStreetMap (official beat, sector and police boundaries are
   not public). The admin can upload official boundaries in the viewer.
 - Radar alone misses most partial canopy loss in Margalla; Sentinel-2 carries forest recall and

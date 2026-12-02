@@ -1,7 +1,7 @@
 {
  "about": "OmniSAR data pack: the inputs of the committed run. Made by reproduce/data_pack.py build.",
- "zenodo_record": null,
- "doi": null,
+ "zenodo_record": "24715100",
+ "doi": "10.5281/zenodo.24715100",
  "parts": [
   {
    "name": "reference",
